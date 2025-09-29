@@ -35,9 +35,17 @@ const Header = () => {
 
           {/* Navigation */}
           <nav className="flex items-center space-x-4">
-            <Button variant="ghost" size="sm" className="hidden md:flex">
-              <User className="h-4 w-4 mr-2" />
-              Account
+            <Button variant="outline" size="sm" asChild className="hidden md:flex">
+              <Link to="/login">
+                <User className="h-4 w-4 mr-2" />
+                Login
+              </Link>
+            </Button>
+            
+            <Button variant="ghost" size="sm" asChild>
+              <Link to="/admin/login" className="text-xs text-muted-foreground hover:text-primary">
+                Admin
+              </Link>
             </Button>
             
             <Link to="/cart">
