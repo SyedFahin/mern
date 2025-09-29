@@ -94,7 +94,7 @@ const CartPage = () => {
                         {item.description}
                       </p>
                       <p className="text-2xl font-bold text-price">
-                        ${item.price.toFixed(2)}
+                        ₹{item.price.toLocaleString('en-IN')}
                       </p>
                     </div>
                     
@@ -131,7 +131,7 @@ const CartPage = () => {
                       </div>
                       
                       <p className="font-bold">
-                        ${(item.price * item.quantity).toFixed(2)}
+                        ₹{(item.price * item.quantity).toLocaleString('en-IN')}
                       </p>
                     </div>
                   </div>
@@ -149,7 +149,7 @@ const CartPage = () => {
                 <div className="space-y-3">
                   <div className="flex justify-between">
                     <span>Subtotal ({state.itemCount} items)</span>
-                    <span>${state.total.toFixed(2)}</span>
+                    <span>₹{state.total.toLocaleString('en-IN')}</span>
                   </div>
                   
                   <div className="flex justify-between">
@@ -158,15 +158,15 @@ const CartPage = () => {
                   </div>
                   
                   <div className="flex justify-between text-sm text-muted-foreground">
-                    <span>Tax</span>
-                    <span>${(state.total * 0.08).toFixed(2)}</span>
+                    <span>Tax (GST 18%)</span>
+                    <span>₹{(state.total * 0.18).toLocaleString('en-IN')}</span>
                   </div>
                   
                   <Separator />
                   
                   <div className="flex justify-between text-lg font-bold">
                     <span>Total</span>
-                    <span>${(state.total * 1.08).toFixed(2)}</span>
+                    <span>₹{(state.total * 1.18).toLocaleString('en-IN')}</span>
                   </div>
                 </div>
                 

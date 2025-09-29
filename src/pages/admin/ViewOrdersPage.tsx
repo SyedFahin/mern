@@ -147,7 +147,7 @@ const ViewOrdersPage = () => {
                       </div>
                     </TableCell>
                     <TableCell>{order.items} items</TableCell>
-                    <TableCell>${order.total}</TableCell>
+                    <TableCell>₹{order.total.toLocaleString('en-IN')}</TableCell>
                     <TableCell>{getStatusBadge(order.status)}</TableCell>
                     <TableCell>{order.date}</TableCell>
                     <TableCell>

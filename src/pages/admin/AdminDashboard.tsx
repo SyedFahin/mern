@@ -25,18 +25,18 @@ const AdminDashboard = () => {
     },
     {
       title: 'Revenue',
-      value: '$45,231',
+      value: '₹33,92,325',
       description: '+22% from last month',
       icon: DollarSign,
     },
   ];
 
   const recentOrders = [
-    { id: 'ORD-001', customer: 'John Doe', amount: '$125.99', status: 'Delivered', date: '2024-01-15' },
-    { id: 'ORD-002', customer: 'Jane Smith', amount: '$89.50', status: 'Processing', date: '2024-01-14' },
-    { id: 'ORD-003', customer: 'Bob Johnson', amount: '$199.99', status: 'Shipped', date: '2024-01-14' },
-    { id: 'ORD-004', customer: 'Alice Brown', amount: '$75.25', status: 'Pending', date: '2024-01-13' },
-    { id: 'ORD-005', customer: 'Mike Wilson', amount: '$150.00', status: 'Delivered', date: '2024-01-13' },
+    { id: 'ORD-001', customer: 'John Doe', amount: '₹9,449', status: 'Delivered', date: '2024-01-15' },
+    { id: 'ORD-002', customer: 'Jane Smith', amount: '₹6,713', status: 'Processing', date: '2024-01-14' },
+    { id: 'ORD-003', customer: 'Bob Johnson', amount: '₹14,999', status: 'Shipped', date: '2024-01-14' },
+    { id: 'ORD-004', customer: 'Alice Brown', amount: '₹5,644', status: 'Pending', date: '2024-01-13' },
+    { id: 'ORD-005', customer: 'Mike Wilson', amount: '₹11,250', status: 'Delivered', date: '2024-01-13' },
   ];
 
   return (

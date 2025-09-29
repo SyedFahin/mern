@@ -104,11 +104,11 @@ const ProductDetailPage = () => {
 
               <div className="flex items-center gap-4 mb-6">
                 <span className="text-4xl font-bold text-price">
-                  ${product.price.toFixed(2)}
+                  ₹{product.price.toLocaleString('en-IN')}
                 </span>
                 {isOnSale && (
                   <span className="text-xl text-muted-foreground line-through">
-                    ${(product.price * 1.2).toFixed(2)}
+                    ₹{(product.price * 1.2).toLocaleString('en-IN')}
                   </span>
                 )}
               </div>
@@ -183,7 +183,7 @@ const ProductDetailPage = () => {
                 <CardContent className="p-4 text-center">
                   <Truck className="h-6 w-6 mx-auto mb-2 text-success" />
                   <p className="text-sm font-medium">Free Shipping</p>
-                  <p className="text-xs text-muted-foreground">On orders over $50</p>
+                  <p className="text-xs text-muted-foreground">On orders over ₹4,000</p>
                 </CardContent>
               </Card>
               

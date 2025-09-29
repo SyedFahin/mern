@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { CartProvider } from "@/contexts/CartContext";
 import { AdminProvider } from "@/contexts/AdminContext";
+import { ProductProvider } from "@/contexts/ProductContext";
 import HomePage from "./pages/HomePage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import CartPage from "./pages/CartPage";
@@ -14,6 +15,7 @@ import NotFound from "./pages/NotFound";
 import AdminLoginPage from "./pages/admin/AdminLoginPage";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AddProductPage from "./pages/admin/AddProductPage";
+import ViewProductsPage from "./pages/admin/ViewProductsPage";
 import ViewOrdersPage from "./pages/admin/ViewOrdersPage";
 import ViewCustomersPage from "./pages/admin/ViewCustomersPage";
 import AdminRoute from "./components/AdminRoute";
@@ -24,7 +26,8 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <AdminProvider>
-        <CartProvider>
+        <ProductProvider>
+          <CartProvider>
           <Toaster />
           <Sonner />
           <BrowserRouter>
@@ -47,6 +50,11 @@ const App = () => (
                   <AddProductPage />
                 </AdminRoute>
               } />
+              <Route path="/admin/products" element={
+                <AdminRoute>
+                  <ViewProductsPage />
+                </AdminRoute>
+              } />
               <Route path="/admin/orders" element={
                 <AdminRoute>
                   <ViewOrdersPage />
@@ -62,7 +70,8 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>
-        </CartProvider>
+          </CartProvider>
+        </ProductProvider>
       </AdminProvider>
     </TooltipProvider>
   </QueryClientProvider>

@@ -7,8 +7,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import AdminLayout from '@/components/AdminLayout';
 import { toast } from '@/hooks/use-toast';
+import { useProducts } from '@/contexts/ProductContext';
 
 const AddProductPage = () => {
+  const { addProduct } = useProducts();
   const [formData, setFormData] = useState({
     name: '',
     description: '',
@@ -52,8 +54,17 @@ const AddProductPage = () => {
       return;
     }
 
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      // Add product to context
+      addProduct({
+        name: formData.name,
+        description: formData.description,
+        price: parseFloat(formData.price),
+        stock: parseInt(formData.stock),
+        category: formData.category,
+        imageUrl: formData.imageUrl || '/placeholder.svg',
+      });
+
       toast({
         title: "Product Added",
         description: `${formData.name} has been successfully added to your inventory`,
@@ -68,9 +79,15 @@ const AddProductPage = () => {
         category: '',
         imageUrl: '',
       });
-      
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to add product. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
       setIsLoading(false);
-    }, 1500);
+    }
   };
 
   return (
@@ -137,7 +154,7 @@ const AddProductPage = () => {
 
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="price">Price ($) *</Label>
+                  <Label htmlFor="price">Price (₹) *</Label>
                   <Input
                     id="price"
                     type="number"

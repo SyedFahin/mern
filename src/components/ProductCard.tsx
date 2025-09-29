@@ -69,11 +69,11 @@ const ProductCard = ({ product }: ProductCardProps) => {
             <div className="flex items-center justify-between pt-2">
               <div className="flex items-center space-x-2">
                 <span className="text-2xl font-bold text-price">
-                  ${product.price.toFixed(2)}
+                  ₹{product.price.toLocaleString('en-IN')}
                 </span>
                 {isOnSale && (
                   <span className="text-sm text-muted-foreground line-through">
-                    ${(product.price * 1.2).toFixed(2)}
+                    ₹{(product.price * 1.2).toLocaleString('en-IN')}
                   </span>
                 )}
               </div>
