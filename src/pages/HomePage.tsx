@@ -6,17 +6,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
-import { mockProducts } from '@/data/mockProducts';
+import { useProducts } from '@/contexts/ProductContext';
 
 const HomePage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortBy, setSortBy] = useState('name');
+  const { products } = useProducts();
 
-  const categories = ['all', ...Array.from(new Set(mockProducts.map(p => p.category)))];
+  const categories = ['all', ...Array.from(new Set(products.map(p => p.category)))];
 
   const filteredAndSortedProducts = useMemo(() => {
-    let filtered = mockProducts.filter(product => {
+    let filtered = products.filter(product => {
       const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           product.description.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
@@ -35,7 +36,7 @@ const HomePage = () => {
           return 0;
       }
     });
-  }, [searchQuery, selectedCategory, sortBy]);
+  }, [searchQuery, selectedCategory, sortBy, products]);
 
   return (
     <div className="min-h-screen bg-gradient-hero">
